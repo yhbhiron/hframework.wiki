@@ -1,0 +1,25 @@
+## 手动创建应用
+在源码目录下创建目录
+例于我的应用叫 demo,您将创建一个demo目录，demo目录下需要一个入口文件：index.php，代码如下:
+
+//定义全局常量IN_WEB,固定写法
+define('IN_WEB',true);
+
+`
+#定应APP_PATH,默认就是当前目录
+
+define('APP_PATH',dirname(__FILE__).'/');
+
+#定义视图模板目录
+
+define('VIEW_DIR',APP_PATH.'views/');
+
+#设置当前默认环境，不设默认值，则由服务器配置传递
+
+!isset($_SERVER['env']) && $_SERVER['env'] = 'local';
+
+require(APP_PATH.'../core/init.php');
+
+//运行
+website::run();
+`
